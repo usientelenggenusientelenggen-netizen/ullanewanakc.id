@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Viewport responsif agar tampil optimal di HP, tablet, dan desktop -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puncak Jaya Local Store — Newanakc Official</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Gaya Kustom (CSS Terpisah Dapat Disalin dari Tab Kode) -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- Kotak Pesan / Notifikasi Non-Alert -->
+    <div id="app-toast-container"
+        class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-lg flex flex-col gap-2 pointer-events-none">
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand Identity -->
+            <a href="#beranda" class="flex items-center gap-2.5 min-w-0">
+                <div
+                    class="w-10 h-10 rounded-2xl bg-gradient-to-br from-highland-800 to-highland-600 text-amber-300 flex items-center justify-center font-black text-sm shadow-md shrink-0">
+                    PJ
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-sm sm:text-base text-highland-950 truncate">Puncak Jaya Local
+                            Store</span>
+                        <span
+                            class="hidden md:inline-block px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold shrink-0">
+                            Newanakc Official
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate">Mulia, Puncak Jaya • Admin Ulla</p>
+                </div>
+            </a>
+
+            <!-- Desktop Anchor Navigation -->
+            <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-700">
+                <a href="#beranda" class="hover:text-highland-700 transition">Beranda</a>
+                <a href="#produk" class="hover:text-highland-700 transition">Produk</a>
+                <a href="#folder-foto" class="hover:text-highland-700 transition">Folder Foto</a>
+                <a href="#pesan-order" class="hover:text-highland-700 transition">Pesan & Order</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <a id="nav-wa-btn" href="https://wa.me/6282299935062" target="_blank" rel="noopener noreferrer"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>082299935062</span>
+                </a>
+
+                <button type="button" onclick="openCartModal()"
+                    class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-highland-900 border border-emerald-200 text-xs font-bold transition"
+                    aria-label="Buka Keranjang Belanja">
+                    <i class="fa-solid fa-cart-shopping text-highland-700"></i>
+                    <span class="hidden sm:inline">Keranjang</span>
+                    <span id="cart-count-badge"
+                        class="px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">0</span>
+                </button>
+
+                <button type="button" onclick="openAuthModal()"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-highland-950 hover:bg-highland-800 text-amber-300 text-xs font-bold transition">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span id="nav-auth-label">Login / Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 pt-5 space-y-10">
+
+        <!-- ===================================================== -->
+        <!-- 1. BERANDA: PENDIRI/ADMIN ULLA, SEJARAH, VISI MISI & TENTANG -->
+        <!-- ===================================================== -->
+        <section id="beranda" class="space-y-6">
+            <!-- Hero Banner -->
+            <div class="highland-hero rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-3.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-mountain-sun"></i> Puncak Jaya Local Store
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-semibold">
+                                Newanakc Official • Mulia, Papua
+                            </span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl font-black leading-tight tracking-tight">
+                            Produk Asli Pegunungan Puncak Jaya Langsung untuk Anda
+                        </h1>
+
+                        <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed max-w-2xl">
+                            Menghadirkan noken tradisional, kopi arabika dataran tinggi Mulia, madu hutan asli, buah
+                            merah, dan aksesoris budaya hasil karya pengrajin lokal yang dikelola langsung oleh
+                            <strong>Admin Ulla (Newanakc Official)</strong>.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <a href="#produk"
+                                class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-store"></i>
+                                <span>Jelajahi Produk</span>
+                            </a>
+                            <a id="hero-shopee-btn" href="https://shopee.co.id" target="_blank"
+                                rel="noopener noreferrer"
+                                class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-xs sm:text-sm shadow-md transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Belanja di Shopee</span>
+                            </a>
+                            <a id="hero-wa-btn"
+                                href="https://wa.me/6282299935062?text=Halo%20Admin%20Ulla%20(Newanakc%20Official)%2C%20saya%20ingin%20bertanya%20produk%20Puncak%20Jaya."
+                                target="_blank" rel="noopener noreferrer"
+                                class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm shadow-md transition inline-flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>WA Admin 082299935062</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Profil Pendiri & Admin Ulla -->
+                    <div
+                        class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-4 sm:p-5 space-y-3.5">
+                        <div class="flex items-center gap-3.5">
+                            <img id="founder-photo-img"
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+                                onerror="this.src='https://placehold.co/300x300/064e3b/fbbf24?text=Admin+Ulla'"
+                                alt="Pendiri & Admin Ulla"
+                                class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-300 shrink-0 bg-emerald-950" />
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Pendiri &
+                                    Admin Utama</span>
+                                <h2 class="font-extrabold text-base sm:text-lg text-white truncate">Ulla — Newanakc
+                                    Official</h2>
+                                <p class="text-xs text-emerald-100 truncate">
+                                    <i class="fa-solid fa-location-dot text-amber-300 mr-1"></i>Mulia, Kab. Puncak Jaya,
+                                    Papua
+                                </p>
+                                <p class="text-xs text-emerald-200 font-semibold mt-0.5">
+                                    <i class="fa-brands fa-whatsapp text-emerald-300 mr-1"></i>082299935062
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-emerald-50/90 leading-relaxed">
+                            Didirikan untuk membuka akses pasar yang lebih luas bagi produk lokal Puncak Jaya dengan
+                            pelayanan yang transparan, ramah, dan terverifikasi langsung oleh Admin Ulla.
+                        </p>
+
+                        <!-- Tautan Akun Media Sosial & Shopee Lengkap -->
+                        <div id="hero-social-links" class="flex flex-wrap gap-1.5 pt-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sejarah Singkat, Visi & Misi, serta Tentang Website -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Sejarah Singkat -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-2xs card-lift space-y-2.5">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <h3 class="font-extrabold text-base text-slate-900">Sejarah Singkat</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Berawal dari inisiatif <strong>Newanakc Official</strong> yang dipimpin oleh
+                        <strong>Ulla</strong> di wilayah Mulia, Puncak Jaya, usaha ini tumbuh untuk membantu pengrajin
+                        noken, petani kopi pegunungan, dan penghasil madu/hasil bumi agar produk asli daerah dapat
+                        dikenal dan dibeli secara mudah.
+                    </p>
+                </article>
+
+                <!-- Visi & Misi -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-2xs card-lift space-y-2.5">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-emerald-100 text-highland-700 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-extrabold text-base text-slate-900">Visi & Misi</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        <strong>Visi:</strong> Menjadi etalase digital terpercaya produk lokal Puncak Jaya yang
+                        melestarikan budaya serta menggerakkan ekonomi masyarakat.
+                    </p>
+                    <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                        <li>Menghadirkan produk asli & berkualitas dari Puncak Jaya.</li>
+                        <li>Memudahkan pemesanan via aplikasi, Shopee, maupun WhatsApp <strong>082299935062</strong>.
+                        </li>
+                        <li>Menjaga kepercayaan pelanggan lewat konfirmasi & verifikasi pesanan oleh Admin Ulla.</li>
+                    </ul>
+                </article>
+
+                <!-- Tentang Website -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-2xs card-lift space-y-2.5">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <h3 class="font-extrabold text-base text-slate-900">Tentang Website</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Website dan aplikasi mobile ini dirancang agar pelanggan dapat melihat seluruh produk, membuka
+                        folder galeri foto, mengirim pesan/pesanan yang terhubung ke <strong>Supabase</strong>, serta
+                        memantau status verifikasi pesanan langsung dari <strong>Admin Ulla</strong>.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Strip Akun Media Sosial Lengkap -->
+            <div class="bg-highland-950 text-white rounded-3xl p-4 sm:p-5 shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="font-extrabold text-sm sm:text-base text-amber-300">Akun Media Sosial & Kanal Resmi
+                            Newanakc Official</h3>
+                        <p class="text-xs text-emerald-100">Terhubung langsung untuk katalog promo, video, dan layanan
+                            pelanggan.</p>
+                    </div>
+                    <a href="https://wa.me/6282299935062" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Hubungi Admin: 082299935062</span>
+                    </a>
+                </div>
+                <div id="social-grid-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 2. KATALOG LENGKAP PRODUK LOKAL PUNCAK JAYA           -->
+        <!-- ===================================================== -->
+        <section id="produk" class="space-y-4">
+            <div
+                class="flex flex-col md:flex-row md:items-end justify-between gap-3 bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-highland-700">Katalog Produk</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-950">Semua Produk Lokal Puncak Jaya</h2>
+                    <p id="product-summary-text" class="text-xs text-slate-500 mt-0.5">Menampilkan seluruh produk
+                        tersedia.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                    <div class="relative flex-1 sm:w-60">
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="product-search-input" oninput="renderProducts()"
+                            placeholder="Cari noken, kopi, madu..."
+                            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-highland-600" />
+                    </div>
+                    <select id="product-category-select" onchange="renderProducts()"
+                        class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-highland-600">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="Kerajinan Noken">Kerajinan Noken</option>
+                        <option value="Kopi & Hasil Bumi">Kopi & Hasil Bumi</option>
+                        <option value="Aksesoris Budaya">Aksesoris Budaya</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 3. FOLDER ISI FOTO BERKATEGORI                        -->
+        <!-- ===================================================== -->
+        <section id="folder-foto"
+            class="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-6 shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-highland-700">Dokumentasi &
+                        Galeri</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-950">Folder Isi Foto Puncak Jaya</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Pilih folder di bawah untuk melihat foto produk, hasil
+                        bumi, dan suasana Mulia.</p>
+                </div>
+
+                <div id="folder-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" onclick="selectPhotoFolder('Semua Folder')"
+                        class="folder-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-highland-800 text-white whitespace-nowrap transition">
+                        <i class="fa-solid fa-folder mr-1"></i>Semua Folder
+                    </button>
+                    <button type="button" onclick="selectPhotoFolder('Noken & Kerajinan')"
+                        class="folder-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+                        <i class="fa-solid fa-folder mr-1"></i>Noken & Kerajinan
+                    </button>
+                    <button type="button" onclick="selectPhotoFolder('Kopi & Hasil Bumi')"
+                        class="folder-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+                        <i class="fa-solid fa-folder mr-1"></i>Kopi & Hasil Bumi
+                    </button>
+                    <button type="button" onclick="selectPhotoFolder('Alam & Budaya Mulia')"
+                        class="folder-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+                        <i class="fa-solid fa-folder mr-1"></i>Alam & Budaya Mulia
+                    </button>
+                </div>
+            </div>
+
+            <div id="photo-folder-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 4. FORM KIRIM PESAN & PEMESANAN PELANGGAN (SUPABASE)  -->
+        <!-- ===================================================== -->
+        <section id="pesan-order" class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 space-y-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-highland-700">Pemesanan &
+                        Layanan</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-950">Kirim Pesan & Pemesanan</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Isi formulir di samping untuk memesan produk atau mengirim pesan ke <strong>Admin Ulla</strong>.
+                        Data tersimpan di browser dan dapat langsung dikirim ke tabel <strong>Supabase</strong> untuk
+                        diverifikasi admin.
+                    </p>
+
+                    <div
+                        class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-xs text-highland-950">
+                        <p class="font-extrabold flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+                            <span>WhatsApp Resmi: 082299935062</span>
+                        </p>
+                        <p class="text-slate-600">
+                            Anda juga dapat langsung melanjutkan transaksi ke <strong>Shopee</strong> atau chat WhatsApp
+                            Admin Ulla.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <a href="https://wa.me/6282299935062?text=Halo%20Admin%20Ulla%2C%20saya%20ingin%20memesan%20produk%20Puncak%20Jaya."
+                                target="_blank" rel="noopener noreferrer"
+                                class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+                            </a>
+                            <a id="form-shopee-link" href="https://shopee.co.id" target="_blank"
+                                rel="noopener noreferrer"
+                                class="px-3 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-bag-shopping"></i> Buka Shopee
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="customer-order-form" onsubmit="submitCustomerOrder(event)"
+                    class="lg:col-span-7 space-y-3.5 bg-slate-50/80 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pelanggan *</label>
+                            <input type="text" id="order-customer-name" required placeholder="Nama lengkap Anda"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-highland-600" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp / Kontak *</label>
+                            <input type="text" id="order-customer-contact" required placeholder="Contoh: 0812xxxxxxxx"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-highland-600" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Produk / Item Pesanan *</label>
+                        <input type="text" id="order-product-list" required
+                            placeholder="Contoh: Noken Anggrek Asli Puncak Jaya (1x)"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-highland-600" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Alamat / Catatan Pesan *</label>
+                        <textarea id="order-notes" rows="3" required
+                            placeholder="Tulis alamat pengiriman, jumlah, atau pesan untuk Admin Ulla..."
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-highland-600"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3 rounded-xl bg-highland-800 hover:bg-highland-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Kirim Pesan & Pesanan</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 5. DASHBOARD ADMIN ULLA (MUNCUL SETELAH LOGIN ADMIN)  -->
+        <!-- ===================================================== -->
+        <section id="admin-dashboard-section"
+            class="hidden bg-slate-950 text-white rounded-3xl p-5 sm:p-7 shadow-2xl border border-amber-400/25 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div>
+                    <span
+                        class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+                        Panel Admin Aktif
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mt-1">Dashboard Admin Ulla — Newanakc Official
+                    </h2>
+                    <p class="text-xs text-slate-300">Kelola produk, unggah foto, verifikasi pesanan masuk, dan
+                        sinkronkan Supabase.</p>
+                </div>
+
+                <button type="button" onclick="logoutUser()"
+                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold self-start sm:self-auto transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Keluar Admin
+                </button>
+            </div>
+
+            <!-- Ringkasan Statistik Admin -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                    <p class="text-[11px] text-slate-300">Total Pesanan</p>
+                    <p id="adm-stat-total" class="text-2xl font-black text-white mt-0.5">0</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                    <p class="text-[11px] text-amber-200">Menunggu Verifikasi</p>
+                    <p id="adm-stat-pending" class="text-2xl font-black text-amber-400 mt-0.5">0</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                    <p class="text-[11px] text-emerald-200">Terverifikasi</p>
+                    <p id="adm-stat-verified" class="text-2xl font-black text-emerald-400 mt-0.5">0</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                    <p class="text-[11px] text-sky-200">Jumlah Produk</p>
+                    <p id="adm-stat-products" class="text-2xl font-black text-sky-400 mt-0.5">0</p>
+                </div>
+            </div>
+
+            <!-- Ganti Foto Pendiri Website -->
+            <form onsubmit="saveFounderPhoto(event)"
+                class="bg-white/5 rounded-2xl border border-white/10 p-4 space-y-3">
+                <h3 class="font-extrabold text-sm text-amber-300">
+                    <i class="fa-solid fa-user-pen mr-1.5"></i>Ganti Foto Pendiri Website
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Pilih Foto dari Perangkat</label>
+                        <input type="file" id="adm-founder-file" accept="image/*" onchange="previewFounderPhoto(event)"
+                            class="w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-bold" />
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Atau URL Foto</label>
+                        <input type="url" id="adm-founder-url" oninput="previewFounderUrl(this.value)"
+                            placeholder="https://..."
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <img id="adm-founder-preview"
+                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+                        alt="Pratinjau foto pendiri"
+                        class="w-20 h-20 rounded-2xl object-cover border border-white/15 bg-slate-900" />
+                    <p class="text-[11px] text-slate-400">Foto baru akan ditampilkan pada kartu profil pendiri di
+                        halaman utama.</p>
+                </div>
+                <button type="submit"
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition">
+                    Simpan Foto Pendiri
+                </button>
+            </form>
+
+            <!-- Daftar Pesanan Masuk & Verifikasi Admin -->
+            <div class="bg-white/5 rounded-2xl border border-white/10 p-4 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 class="font-extrabold text-sm sm:text-base text-amber-300">
+                        <i class="fa-solid fa-clipboard-check mr-1.5"></i>Pesanan & Pesan Masuk (Verifikasi Admin)
+                    </h3>
+                    <button type="button" onclick="syncOrdersFromSupabase(true)"
+                        class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold self-start sm:self-auto transition">
+                        <i class="fa-solid fa-cloud-arrow-down mr-1"></i>Tarik & Sinkronkan Supabase
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-white/15 text-slate-300">
+                                <th class="py-2.5 px-3">Pelanggan</th>
+                                <th class="py-2.5 px-3">Kontak</th>
+                                <th class="py-2.5 px-3">Produk</th>
+                                <th class="py-2.5 px-3">Catatan</th>
+                                <th class="py-2.5 px-3">Status</th>
+                                <th class="py-2.5 px-3">Waktu</th>
+                                <th class="py-2.5 px-3">Aksi Verifikasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody" class="divide-y divide-white/10"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Form Tambah Produk + Unggah Gambar & Form Unggah Foto ke Folder -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <form onsubmit="adminAddProduct(event)"
+                    class="bg-white/5 rounded-2xl border border-white/10 p-4 space-y-3">
+                    <h3 class="font-extrabold text-sm text-amber-300">
+                        <i class="fa-solid fa-plus-circle mr-1.5"></i>Tambah Produk & Gambar
+                    </h3>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Nama Produk *</label>
+                        <input type="text" id="adm-prod-name" required placeholder="Nama produk lokal"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Harga (Rp) *</label>
+                            <input type="number" id="adm-prod-price" required min="1000" placeholder="150000"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Kategori</label>
+                            <select id="adm-prod-cat"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white">
+                                <option value="Kerajinan Noken">Kerajinan Noken</option>
+                                <option value="Kopi & Hasil Bumi">Kopi & Hasil Bumi</option>
+                                <option value="Aksesoris Budaya">Aksesoris Budaya</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Unggah Gambar dari Perangkat</label>
+                        <input type="file" id="adm-prod-file" accept="image/*" onchange="previewAdminProductFile(event)"
+                            class="w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-bold" />
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Atau URL Gambar Produk</label>
+                        <input type="text" id="adm-prod-url" placeholder="https://..."
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Link Shopee Produk (Opsional)</label>
+                        <input type="url" id="adm-prod-shopee" placeholder="https://shopee.co.id/..."
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Deskripsi Singkat *</label>
+                        <textarea id="adm-prod-desc" rows="2" required placeholder="Keterangan produk..."
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition">
+                        Simpan Produk ke Katalog
+                    </button>
+                </form>
+
+                <div class="space-y-4">
+                    <!-- Unggah Foto ke Folder Galeri -->
+                    <form onsubmit="adminAddGalleryPhoto(event)"
+                        class="bg-white/5 rounded-2xl border border-white/10 p-4 space-y-3">
+                        <h3 class="font-extrabold text-sm text-emerald-300">
+                            <i class="fa-solid fa-folder-plus mr-1.5"></i>Tambah Foto ke Folder Galeri
+                        </h3>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Judul Foto *</label>
+                            <input type="text" id="adm-gal-title" required placeholder="Judul foto kegiatan atau produk"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Pilih Folder</label>
+                            <select id="adm-gal-folder"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white">
+                                <option value="Noken & Kerajinan">Noken & Kerajinan</option>
+                                <option value="Kopi & Hasil Bumi">Kopi & Hasil Bumi</option>
+                                <option value="Alam & Budaya Mulia">Alam & Budaya Mulia</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">File Foto dari Perangkat</label>
+                            <input type="file" id="adm-gal-file" accept="image/*"
+                                class="w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-500 file:text-white file:font-bold" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Atau URL Foto</label>
+                            <input type="text" id="adm-gal-url" placeholder="https://..."
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                        </div>
+                        <button type="submit"
+                            class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                            Tambahkan ke Folder Foto
+                        </button>
+                    </form>
+
+                    <!-- Pengaturan Tautan Shopee & Media Sosial -->
+                    <form onsubmit="adminSaveSocials(event)"
+                        class="bg-white/5 rounded-2xl border border-white/10 p-4 space-y-2.5">
+                        <h3 class="font-extrabold text-sm text-sky-300">
+                            <i class="fa-solid fa-share-nodes mr-1.5"></i>Pengaturan Link Shopee & Media Sosial
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="url" id="cfg-link-shopee" placeholder="Link Shopee"
+                                class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                            <input type="url" id="cfg-link-ig" placeholder="Link Instagram"
+                                class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                            <input type="url" id="cfg-link-tiktok" placeholder="Link TikTok"
+                                class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                            <input type="url" id="cfg-link-fb" placeholder="Link Facebook"
+                                class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                            <input type="url" id="cfg-link-yt" placeholder="Link YouTube"
+                                class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                        </div>
+                        <button type="submit"
+                            class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition">
+                            Simpan Tautan Media Sosial & Shopee
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Konfigurasi Supabase & Skema SQL -->
+            <div class="bg-white/5 rounded-2xl border border-white/10 p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-extrabold text-sm text-emerald-300">
+                        <i class="fa-solid fa-database mr-1.5"></i>Konfigurasi Supabase & Skema SQL
+                    </h3>
+                    <span id="supa-connection-badge"
+                        class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300">
+                        Mode Lokal (Belum Terhubung)
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="url" id="supa-project-url"
+                        placeholder="Supabase Project URL (https://xxxx.supabase.co)"
+                        class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                    <input type="text" id="supa-anon-key" placeholder="Supabase Anon Key"
+                        class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white" />
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="saveSupabaseConnection()"
+                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                        Hubungkan & Simpan Supabase
+                    </button>
+                    <button type="button" onclick="copySupabaseSqlSchema()"
+                        class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-white/15 text-xs font-bold transition">
+                        <i class="fa-solid fa-copy mr-1"></i>Salin SQL Tabel
+                    </button>
+                </div>
+
+                <pre id="supabase-sql-schema"
+                    class="bg-slate-900 text-emerald-300 rounded-xl p-3 text-[11px] font-mono overflow-x-auto">CREATE TABLE IF NOT EXISTS pelanggan_puncak_jaya (
+  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  nama TEXT NOT NULL,
+  kontak TEXT NOT NULL,
+  produk TEXT,
+  catatan TEXT,
+  status TEXT DEFAULT 'Menunggu Verifikasi',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 pt-6 pb-8 text-center text-xs text-slate-500 space-y-1">
+        <p class="font-bold text-highland-950">Puncak Jaya Local Store — Newanakc Official</p>
+        <p>Pendiri & Admin: Ulla • Mulia, Puncak Jaya, Papua • WhatsApp: 082299935062</p>
+    </footer>
+
+    <!-- Bottom Mobile App Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 shadow-[0_-6px_20px_rgba(15,23,42,0.06)]">
+        <div class="max-w-lg mx-auto grid grid-cols-4 gap-1 text-[11px] font-bold">
+            <a href="#beranda"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-highland-800 hover:bg-emerald-50 transition">
+                <i class="fa-solid fa-house text-sm mb-0.5"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="#produk"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:bg-emerald-50 hover:text-highland-800 transition">
+                <i class="fa-solid fa-bag-shopping text-sm mb-0.5"></i>
+                <span>Produk</span>
+            </a>
+            <a href="#folder-foto"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:bg-emerald-50 hover:text-highland-800 transition">
+                <i class="fa-solid fa-images text-sm mb-0.5"></i>
+                <span>Galeri</span>
+            </a>
+            <a href="#pesan-order"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 hover:bg-emerald-50 hover:text-highland-800 transition">
+                <i class="fa-solid fa-paper-plane text-sm mb-0.5"></i>
+                <span>Pesan</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- MODAL KERANJANG BELANJA                               -->
+    <!-- ===================================================== -->
+    <div id="cart-modal"
+        class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div
+            class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl modal-reveal max-h-[88vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                <h3 class="font-black text-base text-slate-900">
+                    <i class="fa-solid fa-cart-shopping text-highland-700 mr-1.5"></i>Keranjang Belanja
+                </h3>
+                <button type="button" onclick="closeCartModal()"
+                    class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-list" class="flex-1 overflow-y-auto space-y-2.5 pr-0.5"></div>
+
+            <div class="border-t border-slate-100 pt-3 mt-3 space-y-2.5">
+                <div class="flex items-center justify-between text-sm font-extrabold">
+                    <span>Total Estimasi</span>
+                    <span id="cart-total-display" class="text-highland-800 text-base">Rp 0</span>
+                </div>
+
+                <button type="button" onclick="transferCartToOrderForm()"
+                    class="w-full py-2.5 rounded-xl bg-highland-800 hover:bg-highland-700 text-white font-bold text-xs sm:text-sm transition">
+                    Pesan Lewat Form & Verifikasi Admin
+                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="orderCartViaWhatsApp()"
+                        class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Order WA 082299935062</span>
+                    </button>
+                    <a id="modal-shopee-link" href="https://shopee.co.id" target="_blank" rel="noopener noreferrer"
+                        class="py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs transition inline-flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Buka Shopee</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODAL LOGIN PELANGGAN & ADMIN ULLA                    -->
+    <!-- ===================================================== -->
+    <div id="auth-modal"
+        class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl modal-reveal relative">
+            <button type="button" onclick="closeAuthModal()"
+                class="absolute top-3.5 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">
+                &times;
+            </button>
+
+            <h3 class="font-black text-base text-slate-900 mb-0.5">Masuk Akun</h3>
+            <p class="text-xs text-slate-500 mb-4">Login Pelanggan atau Login Admin Ulla</p>
+
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mb-4">
+                <button type="button" id="auth-tab-customer" onclick="switchAuthTab('customer')"
+                    class="py-2 rounded-lg text-xs font-bold bg-highland-800 text-white transition">
+                    Pelanggan
+                </button>
+                <button type="button" id="auth-tab-admin" onclick="switchAuthTab('admin')"
+                    class="py-2 rounded-lg text-xs font-bold text-slate-600 transition">
+                    Admin Ulla
+                </button>
+            </div>
+
+            <!-- Form Login Pelanggan -->
+            <form id="customer-login-form" onsubmit="handleCustomerLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pelanggan *</label>
+                    <input type="text" id="cust-login-name" required placeholder="Nama Anda"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">No. HP / WhatsApp *</label>
+                    <input type="text" id="cust-login-phone" required placeholder="08xxxxxxxxxx"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+                </div>
+                <button type="submit"
+                    class="w-full py-2.5 rounded-xl bg-highland-800 hover:bg-highland-700 text-white font-bold text-xs sm:text-sm transition">
+                    Masuk Sebagai Pelanggan
+                </button>
+            </form>
+
+            <!-- Form Login Admin Ulla -->
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="hidden space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Username Admin</label>
+                    <input type="text" id="adm-login-username" required placeholder="ulla"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password Admin</label>
+                    <input type="password" id="adm-login-password" required placeholder="••••••••••••"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+                </div>
+                <button type="submit"
+                    class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    Masuk Dashboard Admin Ulla
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- JAVASCRIPT APLIKASI (DAPAT DISALIN SEBAGAI script.js)  -->
+    <!-- ===================================================== -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>
