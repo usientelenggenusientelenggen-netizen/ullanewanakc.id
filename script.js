@@ -151,8 +151,8 @@ let state = {
     cart: [],
     selectedFolder: "Semua Folder",
     currentUser: JSON.parse(localStorage.getItem("pj_ls_user_v1")) || null,
-    supaUrl: localStorage.getItem("pj_ls_supa_url_v1") || "",
-    supaKey: localStorage.getItem("pj_ls_supa_key_v1") || "",
+    supaUrl: localStorage.getItem("pj_ls_supa_url_v1") || "https://khytodsakbtdlpsulxbg.supabase.co",
+    supaKey: localStorage.getItem("pj_ls_supa_key_v1") || "sb_publishable_aQwPhyrCZdPeepQlSb6iDg_Lb3AehTB",
     founderPhoto: localStorage.getItem("pj_ls_founder_photo_v1") || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
     adminUploadedProductImage: ""
 };
