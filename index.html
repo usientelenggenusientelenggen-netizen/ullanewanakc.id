@@ -96,6 +96,28 @@
         <p style="margin-top: 15px; font-weight: bold;">¡Hasta la victoria siempre! ✊</p>
     </div>
 
+    <!-- Hitung Mundur Tahun Baru 2027 -->
+    <div
+        style="background: #0f172a; color: white; text-align: center; padding: 30px 20px; margin: 20px; border-radius: 20px;">
+        <h2 style="font-size: 30px; font-weight: bold; margin-bottom: 15px;">🎆 Hitung Mundur Tahun Baru 2027 🎆</h2>
+        <div id="countdown" style="font-size: 28px; font-weight: bold; color: #facc15;">Loading...</div>
+        <p style="margin-top: 10px;">Semangat baru, harapan baru untuk Papua ✊🌹</p>
+    </div>
+
+    <script>
+        const target = new Date("Jan 1, 2027 00:00:00").getTime();
+        setInterval(function () {
+            const now = new Date().getTime();
+            const jarak = target - now;
+            const hari = Math.floor(jarak / (1000 * 60 * 60 * 24));
+            const jam = Math.floor((jarak % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const menit = Math.floor((jarak % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((jarak % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML =
+                hari + " Hari : " + jam + " Jam : " + menit + " Menit : " + detik + " Detik";
+        }, 1000);
+    </script>
+
 
 
     <!-- Main Content -->
