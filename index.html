@@ -135,20 +135,6 @@
         document.getElementById("shareFB").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
     </script>
 
-    <script>
-        const target = new Date("Jan 1, 2027 00:00:00").getTime();
-        setInterval(function () {
-            const now = new Date().getTime();
-            const jarak = target - now;
-            const hari = Math.floor(jarak / (1000 * 60 * 60 * 24));
-            const jam = Math.floor((jarak % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const menit = Math.floor((jarak % (1000 * 60 * 60)) / (1000 * 60));
-            const detik = Math.floor((jarak % (1000 * 60)) / 1000);
-            document.getElementById("countdown").innerHTML =
-                hari + " Hari : " + jam + " Jam : " + menit + " Menit : " + detik + " Detik";
-        }, 1000);
-    </script>
-
 
     <!-- Main Content -->
     <main class="max-w-6xl mx-auto px-4 pt-5 space-y-10">
