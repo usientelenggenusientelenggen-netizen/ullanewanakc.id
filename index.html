@@ -294,43 +294,6 @@
             </div>
         </section>
 
-        <!-- Cari Kopi -->
-        <section style="padding:30px 20px; text-align:center; background:#fff8f0;">
-            <h2>🔍 Cari Kopi</h2>
-            <input type="text" id="cariKopi" onkeyup="cariKopi()" placeholder="Ketik nama kopi... contoh: arabika"
-                style="width:90%; max-width:400px; padding:15px; font-size:16px; border:2px solid #6f4e37; border-radius:25px; outline:none;">
-            <div id="daftarKopi" style="margin-top:20px;">
-                <div class="item-kopi"
-                    style="background:white; margin:10px auto; padding:15px; max-width:400px; border-radius:15px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-                    ☕ <b>Arabika Puncak Jaya</b><br>Biji Sangrai Premium</div>
-                <div class="item-kopi"
-                    style="background:white; margin:10px auto; padding:15px; max-width:400px; border-radius:15px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-                    ☕ <b>Robusta Papua</b><br>Biji Sangrai Kuat</div>
-                <div class="item-kopi"
-                    style="background:white; margin:10px auto; padding:15px; max-width:400px; border-radius:15px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-                    ☕ <b>Kopi Bubuk Arabika</b><br>Siap Seduh</div>
-                <div class="item-kopi"
-                    style="background:white; margin:10px auto; padding:15px; max-width:400px; border-radius:15px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-                    ☕ <b>Kopi Bubuk Robusta</b><br>Siap Seduh</div>
-            </div>
-            <p id="kopiTidakAda" style="display:none; color:red;">Kopi tidak ditemukan, coba kata lain</p>
-        </section>
-        <script>
-            function cariKopi() {
-                var kata = document.getElementById('cariKopi').value.toLowerCase();
-                var items = document.getElementsByClassName('item-kopi');
-                var ketemu = 0;
-                for (var i = 0; i < items.length; i++) {
-                    if (items[i].innerText.toLowerCase().includes(kata)) {
-                        items[i].style.display = 'block'; ketemu++;
-                    } else {
-                        items[i].style.display = 'none';
-                    }
-                }
-                document.getElementById('kopiTidakAda').style.display = ketemu == 0 ? 'block' : 'none';
-            }
-        </script>
-
         <!-- ===================================================== -->
         <!-- 2. KATALOG LENGKAP PRODUK LOKAL PUNCAK JAYA           -->
         <!-- ===================================================== -->
