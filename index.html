@@ -23,6 +23,26 @@
 
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
+    <!-- Tombol WhatsApp Melayang -->
+    <a href="https://wa.me/6282299935062?text=Halo%20boss%2C%20saya%20mau%20pesan%20Kopi%20Puncak%20Jaya%20%E2%98%95"
+        target="_blank"
+        style="position:fixed; bottom:20px; right:20px; width:65px; height:65px; background:#25D366; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:34px; text-decoration:none; box-shadow:0 4px 15px rgba(0,0,0,0.4); z-index:9999; animation:denyutWA 1.5s infinite;">💬</a>
+    <style>
+        @keyframes denyutWA {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+
     <!-- Kotak Pesan / Notifikasi Non-Alert -->
     <div id="app-toast-container"
         class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-lg flex flex-col gap-2 pointer-events-none">
