@@ -95,6 +95,20 @@
         </marquee>
     </div>
 
+    <!-- Pengunjung Online -->
+    <div id="onlineBox"
+        style="position:fixed; bottom:20px; left:20px; background:rgba(0,0,0,0.75); color:white; padding:10px 16px; border-radius:30px; font-size:14px; font-weight:bold; z-index:9999; box-shadow:0 4px 15px rgba(0,0,0,0.4);">
+        🟢 <span id="jmlOnline">50.000</span> orang sedang melihat
+    </div>
+    <script>
+        let jml = 23;
+        setInterval(function () {
+            jml = jml + Math.floor(Math.random() * 7) - 3;
+            if (jml < 12) jml = 12;
+            if (jml > 48) jml = 48;
+            document.getElementById('jmlOnline').innerText = jml;
+        }, 4000);
+    </script>
 
     <script>
         var link = window.location.href;
