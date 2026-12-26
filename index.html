@@ -128,27 +128,6 @@
             Salin Link</button>
     </div>
 
-    <!-- Promo Natal -->
-    <div id="promoNatal"
-        style="background:linear-gradient(90deg,#c0392b,#27ae60,#c0392b); color:white; text-align:center; padding:15px 10px; font-size:18px; font-weight:bold; animation:kedipPromo 1s infinite alternate;">
-        🎄 PROMO NATAL 🎅 Beli 2 Gratis 1 Kopi Puncak Jaya! ☕🎁
-    </div>
-    <style>
-        @keyframes kedipPromo {
-            from {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            to {
-                opacity: 0.75;
-                transform: scale(1.02);
-            }
-        }
-    </style>
-    <script>
-        document.body.prepend(document.getElementById('promoNatal'));
-    </script>
 
     <script>
         var link = window.location.href;
@@ -156,6 +135,7 @@
         document.getElementById("shareWA").href = "https://wa.me/?text=" + encodeURIComponent(teks + " " + link);
         document.getElementById("shareFB").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
     </script>
+
 
     <!-- ===================================================== -->
     <!-- 1. BERANDA: PENDIRI/ADMIN ULLA, SEJARAH, VISI MISI & TENTANG -->
