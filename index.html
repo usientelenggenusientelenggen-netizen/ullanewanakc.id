@@ -23,31 +23,17 @@
 
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-    <!-- Salju Turun -->
-    <style>
-        .salju {
-            position: fixed;
-            top: -20px;
-            color: white;
-            z-index: 9998;
-            pointer-events: none;
-            animation: jatuhSalju linear infinite;
-            text-shadow: 0 0 5px #aaa;
-        }
-
-        @keyframes jatuhSalju {
-            to {
-                transform: translateY(110vh) rotate(360deg);
-            }
-        }
-    </style>
+    <!-- Salju Warna Warni -->
     <script>
-        for (let i = 0; i < 50; i++) {
+        let warnaSalju = ['#ff4757', '#2ed573', '#ffa502', '#1e90ff', '#ff6b81', '#eccc68', '#ffffff'];
+        let bentukSalju = ['❄', '✨', '⭐', '🎄', '❄', '✦'];
+        for (let i = 0; i < 40; i++) {
             let s = document.createElement('div');
             s.className = 'salju';
-            s.innerHTML = '❄';
+            s.innerHTML = bentukSalju[Math.floor(Math.random() * bentukSalju.length)];
+            s.style.color = warnaSalju[Math.floor(Math.random() * warnaSalju.length)];
             s.style.left = Math.random() * 100 + 'vw';
-            s.style.fontSize = (12 + Math.random() * 22) + 'px';
+            s.style.fontSize = (14 + Math.random() * 24) + 'px';
             s.style.animationDuration = (4 + Math.random() * 6) + 's';
             s.style.animationDelay = (Math.random() * 5) + 's';
             document.body.appendChild(s);
