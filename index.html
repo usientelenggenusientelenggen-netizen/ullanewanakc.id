@@ -23,23 +23,6 @@
 
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-    <!-- Salju Warna Warni -->
-    <script>
-        let warnaSalju = ['#ff4757', '#2ed573', '#ffa502', '#1e90ff', '#ff6b81', '#eccc68', '#ffffff'];
-        let bentukSalju = ['❄', '✨', '⭐', '🎄', '❄', '✦'];
-        for (let i = 0; i < 40; i++) {
-            let s = document.createElement('div');
-            s.className = 'salju';
-            s.innerHTML = bentukSalju[Math.floor(Math.random() * bentukSalju.length)];
-            s.style.color = warnaSalju[Math.floor(Math.random() * warnaSalju.length)];
-            s.style.left = Math.random() * 100 + 'vw';
-            s.style.fontSize = (14 + Math.random() * 24) + 'px';
-            s.style.animationDuration = (4 + Math.random() * 6) + 's';
-            s.style.animationDelay = (Math.random() * 5) + 's';
-            document.body.appendChild(s);
-        }
-    </script>
-
     <!-- Kotak Pesan / Notifikasi Non-Alert -->
     <div id="app-toast-container"
         class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-lg flex flex-col gap-2 pointer-events-none">
@@ -145,6 +128,22 @@
             Salin Link</button>
     </div>
 
+    <!-- Salju Warna Warni -->
+    <script>
+        let warnaSalju = ['#ff4757', '#2ed573', '#ffa502', '#1e90ff', '#ff6b81', '#eccc68', '#ffffff'];
+        let bentukSalju = ['❄', '✨', '⭐', '🎄', '❄', '✦'];
+        for (let i = 0; i < 40; i++) {
+            let s = document.createElement('div');
+            s.className = 'salju';
+            s.innerHTML = bentukSalju[Math.floor(Math.random() * bentukSalju.length)];
+            s.style.color = warnaSalju[Math.floor(Math.random() * warnaSalju.length)];
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.fontSize = (14 + Math.random() * 24) + 'px';
+            s.style.animationDuration = (4 + Math.random() * 6) + 's';
+            s.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(s);
+        }
+    </script>
 
     <script>
         var link = window.location.href;
